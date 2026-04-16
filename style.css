@@ -1,0 +1,70 @@
+body {
+  font-family: Poppins;
+  margin: 0;
+}
+
+/* Landing */
+.landing {
+  background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') no-repeat center/cover;
+  height: 100vh;
+}
+
+.overlay {
+  text-align: center;
+  padding-top: 200px;
+  color: white;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  background: #ff5200;
+  color: white;
+}
+
+/* Grid */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Card */
+.dish {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.dish img {
+  width: 100%;
+  height: 150px;
+}
+
+/* Button */
+button, .btn {
+  background: #ff5200;
+  color: white;
+  padding: 10px;
+  border: none;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+/* Success Page */
+.success {
+  text-align: center;
+  padding-top: 100px;
+}
+
+.success-box {
+  background: #fff;
+  padding: 20px;
+  margin: auto;
+  width: 300px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}

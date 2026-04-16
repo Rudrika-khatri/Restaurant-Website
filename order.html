@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order Success</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="success">
+
+<div class="success-box">
+  <h1>✅ Order Placed Successfully!</h1>
+  <p>Your delicious food is on the way 🚀</p>
+
+  <h3>Your Order:</h3>
+  <ul id="orderItems"></ul>
+
+  <a href="home.html" class="btn">Order More</a>
+</div>
+
+<script>
+let order = JSON.parse(localStorage.getItem("order"));
+
+let list = document.getElementById("orderItems");
+
+order.forEach(i => {
+  let li = document.createElement("li");
+  li.innerText = `${i.item} x ${i.quantity}`;
+  list.appendChild(li);
+});
+</script>
+
+</body>
+</html>

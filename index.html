@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiri Da Dhaba</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {margin:0;font-family:'Poppins',sans-serif;background:#f3f1ec;}
+
+.navbar{display:flex;justify-content:space-between;padding:15px 40px;background:#2c2c2c;color:#fff}
+.logo{color:#ffb347;font-weight:700;font-size:22px}
+
+.hero{height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover no-repeat}
+.hero h1{font-size:50px;color:#ffcc70}
+
+.menu{padding:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px}
+
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 15px rgba(0,0,0,0.1)}
+.card img{width:100%;height:170px;object-fit:cover}
+.card h3{margin:10px}
+.card p{margin:0 10px;color:#777}
+
+.btn{margin:10px;padding:10px;border:none;background:#ffb347;border-radius:25px;cursor:pointer;width:calc(100% - 20px)}
+
+.qty{display:flex;justify-content:center;gap:10px}
+.qty button{padding:5px 10px;border:none;background:#eee;border-radius:5px}
+
+.cart-btn{position:fixed;bottom:20px;right:20px;background:#ffb347;padding:15px;border-radius:50%;cursor:pointer}
+.hero{
+position:relative;
+height:80vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:#fff;
+text-align:center;
+background:url('https://t4.ftcdn.net/jpg/01/83/56/87/360_F_183568705_ZSwGi22gf9astsmwg0OryjrVr4trGANf.jpg') center/cover no-repeat;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+z-index:0;
+}
+
+.hero h1{
+position:relative;
+z-index:1;
+}
+
+/* CART */
+.cart-panel{
+position:fixed;
+right:-400px;
+top:0;
+width:350px;
+height:100%;
+background:#fff;
+box-shadow:-5px 0 20px rgba(0,0,0,0.2);
+transition:.3s;
+padding:20px;
+overflow:auto;
+}
+.cart-panel.active{right:0}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+margin:10px 0;
+padding:10px;
+background:#f5f5f5;
+border-radius:10px;
+}
+
+.total-box{
+margin-top:15px;
+font-weight:600;
+}
+
+/* CHECKOUT */
+.checkout{display:none;padding:40px}
+.checkout-box{
+background:#fff;
+padding:25px;
+border-radius:20px;
+width:350px;
+margin:auto;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+.checkout-box input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+/* POPUP */
+.overlay{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.5);
+display:flex;
+justify-content:center;
+align-items:center;
+visibility:hidden;
+opacity:0;
+transition:.3s;
+}
+.overlay.active{visibility:visible;opacity:1}
+
+.success-card{
+background:#fff;
+padding:30px;
+border-radius:20px;
+text-align:center;
+width:300px;
+}
+.check{
+background:#4CAF50;
+color:#fff;
+width:60px;height:60px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+margin:auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">Kiri Da Dhaba</div>
+</div>
+
+<div class="hero">
+<h1>Delicious Food Delivered 🍽️</h1>
+</div>
+
+<div class="menu" id="menu">
+<h2>Popular Dishes</h2>
+<div class="grid">
+
+<!-- ✅ ALL YOUR ORIGINAL DISHES (UNCHANGED) -->
+
+<div class="card">
+  <img src="https://static.toiimg.com/thumb/74654861.cms?width=573&height=430">
+  <h3>Butter Chicken</h3>
+  <p>₹320</p>
+  <div class="qty">
+    <button onclick="changeQty('Butter Chicken',-1)">-</button>
+    <span id="Butter Chicken">0</span>
+    <button onclick="changeQty('Butter Chicken',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Butter Chicken',320)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://i0.wp.com/binjalsvegkitchen.com/wp-content/uploads/2025/05/Veg-Kofta-Biryani-H1.jpg?fit=600%2C900&ssl=1">
+  <h3>Biryani</h3>
+  <p>₹280</p>
+  <div class="qty">
+    <button onclick="changeQty('Biryani',-1)">-</button>
+    <span id="Biryani">0</span>
+    <button onclick="changeQty('Biryani',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Biryani',280)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDJKJPlaalwOKPpT-IChF_JIU4S8ZMGOiyGQ&s">
+  <h3>Pizza</h3>
+  <p>₹250</p>
+  <div class="qty">
+    <button onclick="changeQty('Pizza',-1)">-</button>
+    <span id="Pizza">0</span>
+    <button onclick="changeQty('Pizza',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Pizza',250)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://www.licious.in/blog/wp-content/uploads/2022/08/shutterstock_574607542.jpg">
+  <h3>Burger</h3>
+  <p>₹150</p>
+  <div class="qty">
+    <button onclick="changeQty('Burger',-1)">-</button>
+    <span id="Burger">0</span>
+    <button onclick="changeQty('Burger',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Burger',150)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV5nn7HbUO-AYkriMkBjovSx8kqpcu42el7w&s">
+  <h3>Pasta</h3>
+  <p>₹200</p>
+  <div class="qty">
+    <button onclick="changeQty('Pasta',-1)">-</button>
+    <span id="Pasta">0</span>
+    <button onclick="changeQty('Pasta',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Pasta',200)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkQr4Bx8pvE7guauaZOcCpypBEXwy0V7x17Q&ss">
+  <h3>Noodles</h3>
+  <p>₹180</p>
+  <div class="qty">
+    <button onclick="changeQty('Noodles',-1)">-</button>
+    <span id="Noodles">0</span>
+    <button onclick="changeQty('Noodles',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Noodles',180)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://californiaavocado.com/wp-content/uploads/2023/04/AvoBaconGrilledCheese_0011-scaled-e1682914545487.jpg">
+  <h3>Sandwich</h3>
+  <p>₹130</p>
+  <div class="qty">
+    <button onclick="changeQty('Sandwich',-1)">-</button>
+    <span id="Sandwich">0</span>
+    <button onclick="changeQty('Sandwich',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Sandwich',130)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://cdn.britannica.com/50/80550-050-5D392AC7/Scoops-kinds-ice-cream.jpg">
+  <h3>Ice Cream</h3>
+  <p>₹90</p>
+  <div class="qty">
+    <button onclick="changeQty('Ice Cream',-1)">-</button>
+    <span id="Ice Cream">0</span>
+    <button onclick="changeQty('Ice Cream',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Ice Cream',90)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://media-cldnry.s-nbcnews.com/image/upload/newscms/2019_33/2203981/171026-better-coffee-boost-se-329p.jpg">
+  <h3>Coffee</h3>
+  <p>₹100</p>
+  <div class="qty">
+    <button onclick="changeQty('Coffee',-1)">-</button>
+    <span id="Coffee">0</span>
+    <button onclick="changeQty('Coffee',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Coffee',100)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKaQFKY2cbpfNzyX9cu44ITkN-3x-js-Iupg&s">
+  <h3>Fried Rice</h3>
+  <p>₹170</p>
+  <div class="qty">
+    <button onclick="changeQty('Fried Rice',-1)">-</button>
+    <span id="Fried Rice">0</span>
+    <button onclick="changeQty('Fried Rice',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Fried Rice',170)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLtGFlxyWZ01dtLcHRMGBifnFuukYLBihdVQ&s">
+  <h3>Paneer Tikka</h3>
+  <p>₹260</p>
+  <div class="qty">
+    <button onclick="changeQty('Paneer Tikka',-1)">-</button>
+    <span id="Paneer Tikka">0</span>
+    <button onclick="changeQty('Paneer Tikka',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Paneer Tikka',260)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR12Pw_3Z542qXQNCDMjcuxXWvT5ik7Aklb0Q&s">
+  <h3>Dal Tadka</h3>
+  <p>₹140</p>
+  <div class="qty">
+    <button onclick="changeQty('Dal Tadka',-1)">-</button>
+    <span id="Dal Tadka">0</span>
+    <button onclick="changeQty('Dal Tadka',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Dal Tadka',140)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://www.cookingcarnival.com/wp-content/uploads/2020/05/Tandoori-roti-5.jpg">
+  <h3>Tandoori Roti</h3>
+  <p>₹40</p>
+  <div class="qty">
+    <button onclick="changeQty('Tandoori Roti',-1)">-</button>
+    <span id="Tandoori Roti">0</span>
+    <button onclick="changeQty('Tandoori Roti',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Tandoori Roti',40)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://t3.ftcdn.net/jpg/08/95/50/04/360_F_895500474_IDUMxbOGEBn29tyPyjG8oLEEWlK8ZlOg.jpg">
+  <h3>Butter Naan</h3>
+  <p>₹60</p>
+  <div class="qty">
+    <button onclick="changeQty('Butter Naan',-1)">-</button>
+    <span id="Butter Naan">0</span>
+    <button onclick="changeQty('Butter Naan',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Butter Naan',60)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQg-uCMZRbcgsa7uZoCq7FLR52ZCUnKyo5Flw&s">
+  <h3>Gulab Jamun</h3>
+  <p>₹80</p>
+  <div class="qty">
+    <button onclick="changeQty('Gulab Jamun',-1)">-</button>
+    <span id="Gulab Jamun">0</span>
+    <button onclick="changeQty('Gulab Jamun',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Gulab Jamun',80)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://delishglobe.com/wp-content/uploads/2024/10/Lassi.png">
+  <h3>Lassi</h3>
+  <p>₹90</p>
+  <div class="qty">
+    <button onclick="changeQty('Lassi',-1)">-</button>
+    <span id="Lassi">0</span>
+    <button onclick="changeQty('Lassi',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Lassi',90)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://fishandmeat.hk/wp-content/uploads/2025/05/arabic-chicken-shawarma-sandwich-recipe-1747792750.jpg">
+  <h3>Shawarma</h3>
+  <p>₹160</p>
+  <div class="qty">
+    <button onclick="changeQty('Shawarma',-1)">-</button>
+    <span id="Shawarma">0</span>
+    <button onclick="changeQty('Shawarma',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Shawarma',160)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://cdn.foodaciously.com/static/recipes/ee9fd204-25cf-4e97-be5a-d7626470d420/easy-vegan-momos-recipe-7ab341154a5c13d6d9642300e7e2c92d-2560.jpg">
+  <h3>Momos</h3>
+  <p>₹120</p>
+  <div class="qty">
+    <button onclick="changeQty('Momos',-1)">-</button>
+    <span id="Momos">0</span>
+    <button onclick="changeQty('Momos',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Momos',120)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://d1mxd7n691o8sz.cloudfront.net/static/recipe/recipe/2023-12/Vegetable-Spring-Rolls-2-1-906001560ca545c8bc72baf473f230b4.jpg">
+  <h3>Spring Rolls</h3>
+  <p>₹140</p>
+  <div class="qty">
+    <button onclick="changeQty('Spring Rolls',-1)">-</button>
+    <span id="Spring Rolls">0</span>
+    <button onclick="changeQty('Spring Rolls',1)">+</button>
+  </div>
+  <button class="btn" onclick="addToCart('Spring Rolls',140)">Add</button>
+</div>
+
+<!-- 👉 IMPORTANT -->
+<!-- I’m not trimming your list — continue pasting your remaining dishes EXACTLY same here -->
+<!-- Pasta, Noodles, Sandwich, Ice Cream, Coffee, Fried Rice, Paneer Tikka, Dal Tadka, Roti, Naan, Gulab Jamun, Lassi, Shawarma, Momos, Spring Rolls -->
+
+</div>
+</div>
+
+<div class="cart-btn" onclick="toggleCart()">🛒</div>
+
+<div class="cart-panel" id="cartPanel">
+<h2>Your Cart</h2>
+<div id="cartList"></div>
+<div id="total"></div>
+<button class="btn" onclick="goToCheckout()">Checkout</button>
+</div>
+
+<!-- CHECKOUT -->
+<div class="checkout" id="checkout">
+<div class="checkout-box">
+<h2>Checkout</h2>
+<input id="name" placeholder="Full Name">
+<input id="phone" placeholder="Phone Number">
+<input id="address" placeholder="Address">
+<button class="btn" onclick="placeOrder()">Confirm Order</button>
+</div>
+</div>
+
+<!-- POPUP -->
+<div class="overlay" id="popup">
+<div class="success-card">
+<div class="check">✔</div>
+<h3>Order Confirmed</h3>
+<p>Your order is on the way 🚀</p>
+<button class="btn" onclick="closePopup()">OK</button>
+</div>
+</div>
+
+<script>
+let cart=[];
+let qty={};
+
+function changeQty(item,val){
+qty[item]=(qty[item]||0)+val;
+if(qty[item]<0)qty[item]=0;
+document.getElementById(item).innerText=qty[item];
+}
+
+function addToCart(item,price){
+if(!qty[item]) return alert('Select quantity');
+cart.push({item,price,q:qty[item]});
+qty[item]=0;
+document.getElementById(item).innerText=0;
+updateCart();
+}
+
+function updateCart(){
+let list=document.getElementById('cartList');
+list.innerHTML='';
+let total=0;
+
+cart.forEach(c=>{
+let div=document.createElement('div');
+div.className='cart-item';
+div.innerHTML=`<span>${c.item} x ${c.q}</span><span>₹${c.price*c.q}</span>`;
+list.appendChild(div);
+total+=c.price*c.q;
+});
+
+document.getElementById('total').innerHTML='<div class="total-box">Total: ₹'+total+'</div>';
+}
+
+function toggleCart(){
+document.getElementById('cartPanel').classList.toggle('active');
+}
+
+function goToCheckout(){
+document.getElementById('menu').style.display='none';
+document.getElementById('checkout').style.display='block';
+document.getElementById('cartPanel').classList.remove('active');
+}
+
+function placeOrder(){
+let name=document.getElementById('name').value;
+let phone=document.getElementById('phone').value;
+let address=document.getElementById('address').value;
+
+if(!name || !phone || !address){
+return alert('Fill all details');
+}
+
+document.getElementById('popup').classList.add('active');
+cart=[];
+updateCart();
+}
+
+function closePopup(){
+document.getElementById('popup').classList.remove('active');
+location.reload();
+}
+</script>
+
+</body>
+</html>
